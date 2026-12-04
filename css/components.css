@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Reusable components
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Logo — "SŌLEA" is live text: S, L, EA in Medium; the Ō is Regular and
+   1.333x larger (as in Figma). Size is driven by --logo-size.
+   -------------------------------------------------------------------------- */
+.logo {
+  --logo-size: 27.4px;
+  --logo-ea: 0.01em;
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 500;
+  font-size: var(--logo-size);
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.logo__o {
+  font-weight: 400;
+  font-size: 1.3333em;
+}
+
+.logo > span { letter-spacing: -0.06em; }
+.logo > .logo__o { letter-spacing: -0.045em; } /* -0.06em of the base size */
+.logo > .logo__ea { letter-spacing: var(--logo-ea); }
+
+/* Huge decorative wordmark behind content */
+.watermark {
+  position: absolute;
+  z-index: 0;
+  color: var(--c-beige-02);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Icon swap helper: a default + hover image pair inside an interactive parent
+   -------------------------------------------------------------------------- */
+.swap { position: relative; display: inline-block; flex: none; }
+.swap img { width: 100%; height: 100%; transition: opacity var(--t-fast) var(--ease); }
+.swap img + img { position: absolute; inset: 0; opacity: 0; }
+
+:is(a, button):is(:hover, :focus-visible) > .swap img:first-child,
+:is(a, button):is(:hover, :focus-visible) .swap--deep img:first-child { opacity: 0; }
+:is(a, button):is(:hover, :focus-visible) > .swap img + img,
+:is(a, button):is(:hover, :focus-visible) .swap--deep img + img { opacity: 1; }
+
+/* --------------------------------------------------------------------------
+   Pill buttons ("Book Now")
+   Desktop: 201x60, label at 24px, 40px arrow at 10px from the right.
+   Mobile:  343x63 full width, centered label, arrow at 16px from the right.
+   -------------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 201px;
+  height: 60px;
+  padding: 0 10px 0 24px;
+  border-radius: 60px;
+  font-size: var(--fs-body);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.btn__icon { width: 40px; height: 40px; }
+
+.btn--primary {
+  background: var(--c-main);
+  color: var(--c-white-02);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible,
+.btn--primary:active {
+  background: var(--c-main-dark);
+}
+
+.btn--light {
+  background: var(--c-white);
+  border: 1.353px solid var(--c-gray);
+  color: var(--c-gray);
+}
+
+.btn--light:hover,
+.btn--light:focus-visible,
+.btn--light:active {
+  border-color: var(--c-main);
+  color: var(--c-main);
+}
+
+@media (max-width: 767.98px) {
+  .btn {
+    width: 100%;
+    height: 63px;
+    justify-content: center;
+    padding: 0 56px;
+    border-radius: 126px;
+  }
+
+  .btn .btn__icon {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+  }
+
+  .btn--light { border: 0; }
+}
+
+/* Contacts us (header) ---------------------------------------------------- */
+.btn-contacts {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 220px;
+  height: 60px;
+  padding: 0 10px 0 32px;
+  border: 1px solid var(--c-white);
+  border-radius: var(--radius-pill);
+  background: var(--overlay-dark);
+  color: var(--c-white-02);
+  font-size: 20px;
+  white-space: nowrap;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.btn-contacts:hover,
+.btn-contacts:focus-visible {
+  border-color: var(--c-main);
+  color: var(--c-main);
+}
+
+/* Round 40px arrow buttons ------------------------------------------------ */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.icon-btn .swap,
+.icon-btn > img { width: 40px; height: 40px; }
+
+/* Decorative play badge (no video yet — intentionally non-interactive) ---- */
+.play-badge {
+  width: 72px;
+  height: 72px;
+}
+
+/* Star rating ------------------------------------------------------------- */
+.stars { width: 117px; height: 19px; }
+
+/* --------------------------------------------------------------------------
+   Form fields (booking modal)
+   -------------------------------------------------------------------------- */
+.field {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 52px;
+  padding: 0 24px;
+  border: 1px solid var(--c-gray);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  color: var(--c-gray);
+  font-size: 18px;
+  line-height: 1;
+  text-align: left;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.field__control::placeholder { color: var(--c-gray); opacity: 1; }
+
+.field__control:hover,
+.field__control:focus-visible { border-color: var(--c-main); }
+
+.field__control:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--c-main); }
+
+.field.is-invalid .field__control { border-color: var(--c-main-dark); }
+
+.field__error {
+  display: none;
+  margin: 6px 0 0 24px;
+  color: var(--c-main-dark);
+  font-size: 13px;
+}
+
+.field.is-invalid .field__error { display: block; }
+
+/* Custom select (button + listbox) ---------------------------------------- */
+.select { position: relative; }
+
+.select__trigger {
+  position: relative;
+  z-index: 2;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.select__value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.select.has-value .select__value { color: var(--c-gray-02); }
+
+.select__chevron {
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  flex: none;
+}
+
+.select--compact .select__trigger { padding-right: 14px; }
+.select--compact .select__chevron { margin-right: 0; }
+
+.select__chevron-up { display: none; }
+
+.select__panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: none;
+  min-width: 100%;
+  max-height: 320px;
+  padding: 52px 24px 26px;
+  overflow-y: auto;
+  border: 1px solid var(--c-gray);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  overscroll-behavior: contain;
+}
+
+.select.is-open { z-index: 5; }
+.select.is-open .select__panel { display: block; }
+.field.select.is-open .select__trigger { border-color: transparent; background: transparent; box-shadow: none; }
+.select__panel:focus-visible { outline: none; }
+.select.is-open .select__panel { border-color: var(--c-main); }
+.select.is-open .select__chevron-down { display: none; }
+.select.is-open .select__chevron-up { display: block; }
+
+.select__option {
+  padding: 4px 0;
+  color: var(--c-gray);
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.select__option[aria-selected='true'],
+.select__option.is-active,
+.select__option:hover { color: var(--c-main); }
+
+/* --------------------------------------------------------------------------
+   Dialog shared
+   -------------------------------------------------------------------------- */
+dialog {
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+dialog::backdrop { background: transparent; }
+
+.close-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.close-btn:hover { opacity: 0.7; }
+.close-btn img { width: 40px; height: 40px; }

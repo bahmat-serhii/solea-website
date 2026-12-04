@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Design tokens — values taken from the Figma "UI KIT / Colors" and
+   "UI KIT / Font" frames.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Fixel Display';
+  src: url('../assets/fonts/FixelDisplay-Regular-TT.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fixel Display';
+  src: url('../assets/fonts/FixelDisplay-Medium-TT.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Same files with Figma's vertical placement. Chrome reads Fixel Display's
+   metrics as ascent 0.75em / descent 0.25em; Figma places the glyphs 0.1em
+   lower in the same line box (measured: 8px at 80px, 4px at 40px, 2px at
+   18-20px). Moving 0.1em from descent to ascent keeps the sum at 1em, so line
+   heights are unchanged; only the baseline moves down to where Figma has it.
+   Used by the Our Experts section (css/sections.css). */
+@font-face {
+  font-family: 'Fixel Display Figma';
+  src: url('../assets/fonts/FixelDisplay-Regular-TT.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 85%;
+  descent-override: 15%;
+}
+
+@font-face {
+  font-family: 'Fixel Display Figma';
+  src: url('../assets/fonts/FixelDisplay-Medium-TT.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 85%;
+  descent-override: 15%;
+}
+
+:root {
+  /* Colors */
+  --c-main: #c18b6e;          /* Main color */
+  --c-main-dark: #9a6649;     /* hover / pressed (UI Kit) */
+  --c-beige: #e9baa0;         /* Beige */
+  --c-beige-02: #fff3e9;      /* Beige 02 — watermarks */
+  --c-beige-03: #ead7c9;      /* Beige 03 / Beige Modal */
+  --c-beige-04: #f7d2b3;      /* Beige 04 — footer logo */
+  --c-white: #ffffff;
+  --c-white-02: #eaeaea;
+  --c-white-03: #d8b99a;      /* Color overlay, nav hover */
+  --c-gray: #938c8a;
+  --c-gray-02: #3b3531;
+  --gradient-soft: linear-gradient(180deg, #fff2e6 0%, #ffffff 100%);
+  --overlay-modal: rgba(234, 215, 201, 0.6);
+  --overlay-dark: rgba(59, 53, 49, 0.5);
+
+  /* Typography */
+  --font: 'Fixel Display', 'Helvetica Neue', Arial, sans-serif;
+  --ls-heading: -0.06em;      /* H1: -6 % */
+  --ls-text: -0.05em;         /* everything else: -5 % */
+  --lh-heading: 0.84;
+
+  --fs-h1: 80px;
+  --fs-h2: 22px;
+  --fs-body: 20px;
+  --fs-body-2: 18px;
+  --fs-body-3: 17px;
+
+  /* Shape & motion */
+  --radius: 20px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --t-fast: 200ms;
+  --t-med: 350ms;
+
+  /* Layout */
+  --page-max: 1920px;
+  --pad: 80px;                /* desktop side margin */
+}
+
+/* Fluid H1 between 1200px and 1920px viewports */
+@media (max-width: 1919.98px) {
+  :root { --fs-h1: clamp(56px, 4.1667vw, 80px); }
+}
+
+/* Tablet */
+@media (max-width: 1199.98px) {
+  :root {
+    --pad: 40px;
+    --fs-h1: 56px;
+  }
+}
+
+/* Mobile — the 375px frame */
+@media (max-width: 767.98px) {
+  :root {
+    --pad: 16px;
+    --fs-h1: 40px;          /* H1 mob */
+    --fs-h2: 18px;          /* H3 mob (card titles) */
+    --fs-body: 18px;        /* button labels */
+    --fs-body-2: 15px;      /* Body mob */
+    --fs-body-3: 13px;      /* Body 2 mob */
+  }
+}

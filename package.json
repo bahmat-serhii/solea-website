@@ -1,0 +1,16 @@
+{
+  "name": "solea-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SŌLEA beauty salon landing page — static HTML/CSS/JS recreated from Figma.",
+  "type": "module",
+  "scripts": {
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "serve": "http-server -p 8080 -c-1 ."
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6"
+  }
+}

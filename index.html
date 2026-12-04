@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>SŌLEA — Your Space of Beauty</title>
+  <meta name="description"
+    content="SŌLEA beauty salon: facial and skin care, hair treatment and nail design. Natural ingredients, professional expertise and a soothing atmosphere of calm.">
+  <meta name="theme-color" content="#c18b6e">
+
+  <link rel="preload" href="assets/fonts/FixelDisplay-Medium-TT.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/FixelDisplay-Regular-TT.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/hero-bg.webp" as="image" type="image/webp">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =====================================================================
+       Header (overlays the hero)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo site-header__logo" href="#home" aria-label="SŌLEA — back to top">
+        <span aria-hidden="true">S</span><span class="logo__o" aria-hidden="true">Ō</span><span
+          aria-hidden="true">L</span><span class="logo__ea" aria-hidden="true">EA</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#about">About us</a></li>
+          <li><a class="site-nav__link" href="#services">Services</a></li>
+          <li><a class="site-nav__link" href="#experts">Experts</a></li>
+          <li><a class="site-nav__link" href="#philosophy">Philosophy</a></li>
+          <li><a class="site-nav__link" href="#reviews">Reviews</a></li>
+        </ul>
+      </nav>
+
+      <!-- href is set from js/config.js (contacts.phone). Falls back to the footer contacts. -->
+      <a class="btn-contacts site-header__contacts" href="#contacts" data-contact="phone">
+        Contacts us
+        <span class="swap icon-btn">
+          <img src="assets/icons/phone.svg" width="40" height="40" alt="">
+          <img src="assets/icons/phone-hover.svg" width="40" height="40" alt="">
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog"
+        aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+        <img src="assets/icons/menu.svg" width="40" height="40" alt="">
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================================
+         Hero
+         =================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <picture class="hero__bg">
+        <source srcset="assets/images/hero-bg.webp" type="image/webp">
+        <img src="assets/images/hero-bg.jpg" width="1368" height="2000" alt="" fetchpriority="high">
+      </picture>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">SŌLEA - Your Space of&nbsp;Beauty</h1>
+          <p class="hero__subtitle">We take care of every detail of your look.</p>
+          <button class="btn btn--light hero__cta" type="button" data-open-booking>
+            Book Now
+            <span class="swap btn__icon hide-mobile">
+              <img src="assets/icons/arrow-circle-gray.svg" width="40" height="40" alt="">
+              <img src="assets/icons/arrow-circle-accent.svg" width="40" height="40" alt="">
+            </span>
+            <img class="btn__icon only-mobile" src="assets/icons/arrow-circle-gray-mobile.svg" width="40" height="40"
+              alt="">
+          </button>
+          <p class="hero__text">Feel the harmony of professional care created especially for you. Our experts combine
+            attention, style, and modern techniques to highlight your natural beauty.</p>
+        </div>
+
+        <ul class="hero-cards" aria-label="Featured services">
+          <li class="hero-card is-expanded">
+            <a class="hero-card__link" href="#service-nails">
+              <span class="hero-card__label">Nails &amp; Hands Care</span>
+              <span class="hero-card__media">
+                <picture>
+                  <source srcset="assets/images/hero-card-nails.webp" type="image/webp">
+                  <img class="hero-card__img" src="assets/images/hero-card-nails.png" width="224" height="172" alt=""
+                    loading="lazy" decoding="async">
+                </picture>
+                <span class="hero-card__text">Here, every detail is a balance between aesthetics and comfort</span>
+                <span class="swap hero-card__arrow">
+                  <img src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt="">
+                  <img src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt="">
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hero-card">
+            <a class="hero-card__link" href="#service-hair">
+              <span class="hero-card__label">Hair &amp; Styling</span>
+              <span class="hero-card__media">
+                <picture>
+                  <source srcset="assets/images/hero-card-hair.webp" type="image/webp">
+                  <img class="hero-card__img" src="assets/images/hero-card-hair.png" width="172" height="172" alt=""
+                    loading="lazy" decoding="async">
+                </picture>
+                <span class="hero-card__text">Cuts, care and styling that bring out your natural shine</span>
+                <span class="swap hero-card__arrow">
+                  <img src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt="">
+                  <img src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt="">
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hero-card">
+            <a class="hero-card__link" href="#service-facial">
+              <span class="hero-card__label">Facial Treatments</span>
+              <span class="hero-card__media">
+                <picture>
+                  <source srcset="assets/images/hero-card-facial.webp" type="image/webp">
+                  <img class="hero-card__img" src="assets/images/hero-card-facial.png" width="172" height="172" alt=""
+                    loading="lazy" decoding="async">
+                </picture>
+                <span class="hero-card__text">Gentle rituals that reveal your skin&rsquo;s natural glow</span>
+                <span class="swap hero-card__arrow">
+                  <img src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt="">
+                  <img src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt="">
+                </span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         About Us
+         =================================================================== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__col about__col--left">
+          <h2 class="h1 about__title" id="about-title">About Us</h2>
+          <p class="about__lead"><span class="accent">We believe</span> that true beauty begins with self-care.</p>
+          <figure class="about__room media">
+            <picture>
+              <source srcset="assets/images/about-room.webp" type="image/webp">
+              <img src="assets/images/about-room.png" width="1536" height="1024"
+                alt="A calm, light treatment room with a cosmetology chair" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <p class="about__text">In our salon, every treatment blends natural ingredients, professional expertise, and a
+            soothing atmosphere of calm.</p>
+        </div>
+
+        <div class="about__col about__col--center">
+          <div class="about-visual">
+            <div class="about-visual__card"></div>
+            <picture class="about-visual__wheat">
+              <source srcset="assets/images/about-wheat.webp" type="image/webp">
+              <img src="assets/images/about-wheat.png" width="1368" height="2000" alt="" loading="lazy"
+                decoding="async">
+            </picture>
+            <span class="logo about-visual__logo" aria-hidden="true"><span>S</span><span
+                class="logo__o">Ō</span><span>L</span><span class="logo__ea">EA</span></span>
+          </div>
+        </div>
+
+        <div class="about__col about__col--right">
+          <!-- Decorative: no video is available yet (see README). -->
+          <div class="about__atmosphere" aria-hidden="true">
+            <img class="play-badge" src="assets/icons/play.svg" width="72" height="72" alt="">
+            <span>Feel the atmosphere</span>
+          </div>
+          <p class="about__create"><span class="accent">We create</span> a space where your skin, hair, and mind find
+            their perfect balance.</p>
+          <figure class="about__interior media">
+            <picture>
+              <source srcset="assets/images/about-interior.webp" type="image/webp">
+              <img src="assets/images/about-interior.png" width="1024" height="574"
+                alt="The salon's styling area with arched mirrors and soft lighting" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         What we Offer
+         =================================================================== -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head services__head">
+          <h2 class="h1 services__title" id="services-title">What we Offer</h2>
+          <p class="section-head__text hide-mobile">In our salon, <span class="accent">you’ll find</span> a full range
+            of treatments for face, hair, and nails.<br>We combine professional care, modern techniques, and natural
+            products to create your perfect beauty routine.</p>
+        </header>
+
+        <div class="services__list">
+          <article class="service" id="service-facial" aria-labelledby="service-facial-title">
+            <figure class="service__media media">
+              <picture>
+                <source srcset="assets/images/service-facial.webp" type="image/webp">
+                <img class="media--center" src="assets/images/service-facial.png" width="1024" height="683"
+                  alt="A cosmetologist performing a facial treatment" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <div class="service__body">
+              <h3 class="h2 service__title" id="service-facial-title">Facial &amp; Skin Care</h3>
+              <p class="service__text">Gentle treatments for cleansing, hydration, and skin renewal.<br>We <span
+                  class="accent">use natural</span> ingredients and expert techniques to reveal your skin’s natural
+                glow.</p>
+              <button class="btn btn--primary" type="button" data-open-booking data-service="skincare">
+                Book Now
+                <img class="btn__icon" src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt="">
+              </button>
+            </div>
+          </article>
+
+          <article class="service service--reverse" id="service-hair" aria-labelledby="service-hair-title">
+            <figure class="service__media media">
+              <picture>
+                <source srcset="assets/images/service-hair.webp" type="image/webp">
+                <img src="assets/images/service-hair.png" width="1024" height="683"
+                  alt="A stylist styling a client's long hair" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <div class="service__body">
+              <h3 class="h2 service__title" id="service-hair-title">Hair Treatment</h3>
+              <p class="service__text"><span class="accent">Personalized care</span> to restore strength and
+                shine.<br>Our stylists combine modern techniques with natural oils to keep your hair healthy and
+                radiant.</p>
+              <button class="btn btn--primary" type="button" data-open-booking data-service="hair">
+                Book Now
+                <img class="btn__icon" src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt="">
+              </button>
+            </div>
+          </article>
+
+          <article class="service" id="service-nails" aria-labelledby="service-nails-title">
+            <figure class="service__media media media--tinted">
+              <picture>
+                <source srcset="assets/images/service-nails.webp" type="image/webp">
+                <img src="assets/images/service-nails.png" width="1024" height="1024"
+                  alt="A nail artist giving a client a manicure" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <div class="service__body">
+              <h3 class="h2 service__title" id="service-nails-title">Nails Design</h3>
+              <p class="service__text">Elegant <span class="accent">manicure</span> that blends style with care.<br>We
+                create designs that highlight your individuality while keeping a natural, refined look.</p>
+              <button class="btn btn--primary" type="button" data-open-booking data-service="nails">
+                Book Now
+                <img class="btn__icon" src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt="">
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Our Experts
+         =================================================================== -->
+    <section class="section experts" id="experts" aria-labelledby="experts-title">
+      <div class="container">
+        <header class="section-head experts__head">
+          <h2 class="h1" id="experts-title">Our Experts</h2>
+          <p class="section-head__text hide-mobile"><span class="accent">We believe</span> beauty is a harmony between
+            care, inner peace, and the space around you.<br>Our salon is designed for those who value naturalness,
+            balance, and aesthetic simplicity.</p>
+        </header>
+
+        <div class="experts__stage">
+          <span class="watermark logo experts__watermark" aria-hidden="true"><span>S</span><span
+              class="logo__o">Ō</span><span>LEA</span></span>
+
+          <ul class="experts__list" id="experts-list" data-carousel>
+            <li class="expert is-active" data-expert="emma">
+              <button class="expert__select" type="button" aria-pressed="true"><span class="visually-hidden">Show
+                  details for Emma</span></button>
+              <picture class="expert__img">
+                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-emma@2x.webp" type="image/webp">
+                <source srcset="assets/images/experts/expert-emma@2x.webp" type="image/webp">
+                <img src="assets/images/experts/expert-emma@2x.webp" width="904" height="1058" alt="Portrait of Emma" loading="lazy"
+                  decoding="async">
+              </picture>
+              <div class="expert__info">
+                <h3 class="expert__name">Emma <span class="expert__role">Cosmetologist Skincare Therapist</span></h3>
+                <p class="expert__desc">Expert in facial treatments and holistic skincare rituals for glowing skin.</p>
+                <button class="expert__book icon-btn" type="button" data-open-booking data-master="emma"
+                  aria-label="Book an appointment with Emma">
+                  <span class="swap"><img src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt=""><img
+                      src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+                </button>
+              </div>
+            </li>
+
+            <li class="expert" data-expert="mia">
+              <button class="expert__select" type="button" aria-pressed="false"><span class="visually-hidden">Show
+                  details for Mia</span></button>
+              <!-- Mobile uses the clean desktop crop (mobile export has an AI sparkle mark). -->
+              <picture class="expert__img">
+                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-mia@2x.webp" type="image/webp">
+                <source srcset="assets/images/experts/expert-mia@2x.webp" type="image/webp">
+                <img src="assets/images/experts/expert-mia@2x.webp" width="590" height="684" alt="Portrait of Mia" loading="lazy"
+                  decoding="async">
+              </picture>
+              <div class="expert__info">
+                <h3 class="expert__name">Mia <span class="expert__role">Nail artist</span></h3>
+                <p class="expert__desc">Combines precision and creativity to design refined, timeless manicures.</p>
+                <button class="expert__book icon-btn" type="button" data-open-booking data-master="mia"
+                  aria-label="Book an appointment with Mia">
+                  <span class="swap"><img src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt=""><img
+                      src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+                </button>
+              </div>
+            </li>
+
+            <li class="expert" data-expert="olivia">
+              <button class="expert__select" type="button" aria-pressed="false"><span class="visually-hidden">Show
+                  details for Olivia</span></button>
+              <picture class="expert__img">
+                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-olivia@2x.webp"
+                  type="image/webp">
+                <source srcset="assets/images/experts/expert-olivia@2x.webp" type="image/webp">
+                <img src="assets/images/experts/expert-olivia@2x.webp" width="590" height="684" alt="Portrait of Olivia"
+                  loading="lazy" decoding="async">
+              </picture>
+              <div class="expert__info">
+                <h3 class="expert__name">Olivia <span class="expert__role">Hair stylist</span></h3>
+                <p class="expert__desc">Highlighting beauty with elegant, personal touches.</p>
+                <button class="expert__book icon-btn" type="button" data-open-booking data-master="olivia"
+                  aria-label="Book an appointment with Olivia">
+                  <span class="swap"><img src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt=""><img
+                      src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+                </button>
+              </div>
+            </li>
+
+            <li class="expert" data-expert="sophia">
+              <button class="expert__select" type="button" aria-pressed="false"><span class="visually-hidden">Show
+                  details for Sophia</span></button>
+              <picture class="expert__img">
+                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-sophia@2x.webp"
+                  type="image/webp">
+                <source srcset="assets/images/experts/expert-sophia@2x.webp" type="image/webp">
+                <img src="assets/images/experts/expert-sophia@2x.webp" width="590" height="684" alt="Portrait of Sophia"
+                  loading="lazy" decoding="async">
+              </picture>
+              <picture class="expert__img expert__img--active" aria-hidden="true">
+                <source srcset="assets/images/active/expert-sophia.webp" type="image/webp">
+                <img src="assets/images/active/expert-sophia.png" width="748" height="1024" alt="" loading="lazy"
+                  decoding="async">
+              </picture>
+              <div class="expert__info">
+                <h3 class="expert__name">Sophia <span class="expert__role">Hair stylist</span></h3>
+                <p class="expert__desc">Creates soft, healthy styles and precise cuts that bring out your hair’s natural
+                  shine.</p>
+                <button class="expert__book icon-btn" type="button" data-open-booking data-master="sophia"
+                  aria-label="Book an appointment with Sophia">
+                  <span class="swap"><img src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt=""><img
+                      src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+                </button>
+              </div>
+            </li>
+
+            <li class="expert" data-expert="chloe">
+              <button class="expert__select" type="button" aria-pressed="false"><span class="visually-hidden">Show
+                  details for Chloe</span></button>
+              <picture class="expert__img">
+                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-chloe@2x.webp" type="image/webp">
+                <source srcset="assets/images/experts/expert-chloe@2x.webp" type="image/webp">
+                <img src="assets/images/experts/expert-chloe@2x.webp" width="590" height="684" alt="Portrait of Chloe"
+                  loading="lazy" decoding="async">
+              </picture>
+              <picture class="expert__img expert__img--active" aria-hidden="true">
+                <source srcset="assets/images/active/expert-chloe.webp" type="image/webp">
+                <img src="assets/images/active/expert-chloe.png" width="748" height="1024" alt="" loading="lazy"
+                  decoding="async">
+              </picture>
+              <div class="expert__info">
+                <h3 class="expert__name">Chloe <span class="expert__role">Nail artist</span></h3>
+                <p class="expert__desc">Blends artistry and accuracy to create clean, timeless designs.</p>
+                <button class="expert__book icon-btn" type="button" data-open-booking data-master="chloe"
+                  aria-label="Book an appointment with Chloe">
+                  <span class="swap"><img src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt=""><img
+                      src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+                </button>
+              </div>
+            </li>
+          </ul>
+
+          <button class="carousel-next experts__next" type="button"
+            aria-label="Book with Emma" data-open-booking data-master="emma">
+            <span class="swap"><img src="assets/icons/arrow-circle-outline-accent.svg" width="40" height="40"
+                alt=""><img src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Our Philosophy
+         =================================================================== -->
+    <section class="section philosophy" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="container">
+        <h2 class="h1 philosophy__title" id="philosophy-title">Our Philosophy</h2>
+        <div class="philosophy__grid">
+          <div class="philosophy__card">
+            <span class="watermark logo philosophy__watermark" aria-hidden="true"><span>S</span><span
+                class="logo__o">Ō</span><span>L</span><span class="logo__ea">EA</span></span>
+            <div class="philosophy__body">
+              <h3 class="h2 philosophy__subtitle">Where nature and care create beauty.</h3>
+              <p class="philosophy__text">Discover a space where every detail brings balance and comfort.<br>Let pure
+                care reveal your natural glow.</p>
+              <button class="btn btn--primary" type="button" data-open-booking>
+                Book Now
+                <img class="btn__icon" src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt="">
+              </button>
+            </div>
+          </div>
+          <figure class="philosophy__media media">
+            <picture>
+              <source srcset="assets/images/philosophy.webp" type="image/webp">
+              <img src="assets/images/philosophy.png" width="1024" height="1024"
+                alt="Natural skincare: a serum bottle, a candle and a towel beside dried flowers" loading="lazy"
+                decoding="async">
+            </picture>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         What our clients say
+         =================================================================== -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="reviews__grid">
+          <h2 class="h1 reviews__title" id="reviews-title">What our clients say</h2>
+
+          <ul class="reviews__list" id="reviews-list" data-carousel>
+            <li class="review review--flip" data-slot="1">
+              <figure class="review__media media">
+                <picture>
+                  <source media="(max-width: 767.98px)" srcset="assets/images/reviews/mobile/review-emma@2x.webp"
+                    type="image/webp">
+                  <source srcset="assets/images/review-emma.webp" type="image/webp">
+                  <img src="assets/images/review-emma.png" width="772" height="1024" alt="Emma Collins" loading="lazy"
+                    decoding="async">
+                </picture>
+              </figure>
+              <div class="review__body">
+                <h3 class="h2 review__name">Emma Collins</h3>
+                <img class="stars" src="assets/icons/stars.svg" width="117" height="19" alt="Rated 5 out of 5">
+                <blockquote class="review__text" id="review-text-1">
+                  <p>Such a warm and welcoming team. The facial treatment was amazing — my skin feels soft and glowing.
+                    Highly recommend!</p>
+                </blockquote>
+                <button class="review__more" type="button" aria-expanded="false"
+                  aria-controls="review-text-1">more</button>
+              </div>
+            </li>
+
+            <li class="review review--flip" data-slot="2">
+              <figure class="review__media media">
+                <picture>
+                  <source media="(max-width: 767.98px)" srcset="assets/images/reviews/mobile/review-lily@2x.webp"
+                    type="image/webp">
+                  <source srcset="assets/images/review-lily.webp" type="image/webp">
+                  <img src="assets/images/review-lily.png" width="574" height="1024" alt="Lily J. Adams" loading="lazy"
+                    decoding="async">
+                </picture>
+              </figure>
+              <div class="review__body">
+                <h3 class="h2 review__name">Lily J.Adams</h3>
+                <img class="stars" src="assets/icons/stars.svg" width="117" height="19" alt="Rated 5 out of 5">
+                <blockquote class="review__text" id="review-text-2">
+                  <p>Absolutely love this place! The atmosphere is calm and elegant, and my stylist truly understood
+                    what I wanted.</p>
+                </blockquote>
+                <button class="review__more" type="button" aria-expanded="false"
+                  aria-controls="review-text-2">more</button>
+              </div>
+            </li>
+
+            <li class="review review--flip-mobile" data-slot="3">
+              <figure class="review__media media">
+                <picture>
+                  <source media="(max-width: 767.98px)" srcset="assets/images/reviews/mobile/review-isabella@2x.webp"
+                    type="image/webp">
+                  <source media="(max-width: 1199.98px)" srcset="assets/images/mobile/review-isabella.webp"
+                    type="image/webp">
+                  <source media="(max-width: 1199.98px)" srcset="assets/images/mobile/review-isabella.png">
+                  <source srcset="assets/images/review-isabella.webp" type="image/webp">
+                  <img src="assets/images/review-isabella.png" width="1024" height="683" alt="Isabella Moore"
+                    loading="lazy" decoding="async">
+                </picture>
+              </figure>
+              <div class="review__body">
+                <h3 class="h2 review__name">Isabella Moore</h3>
+                <img class="stars" src="assets/icons/stars.svg" width="117" height="19" alt="Rated 5 out of 5">
+                <blockquote class="review__text" id="review-text-3">
+                  <p>Beautiful interior, natural products, and professional service. Every visit feels like a small
+                    escape from the city.</p>
+                </blockquote>
+                <button class="review__more" type="button" aria-expanded="false"
+                  aria-controls="review-text-3">more</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Desktop: cycles reviews between the three slots -->
+        <div class="slider-control" data-hover="none">
+          <button class="slider-control__btn slider-control__btn--prev" type="button" aria-label="Previous review"
+            aria-controls="reviews-list" data-reviews-prev></button>
+          <button class="slider-control__btn slider-control__btn--next" type="button" aria-label="Next review"
+            aria-controls="reviews-list" data-reviews-next></button>
+        </div>
+
+        <!-- Tablet / mobile: horizontal carousel -->
+        <button class="carousel-next reviews__next" type="button" aria-controls="reviews-list" aria-label="Next review"
+          data-carousel-next="reviews-list">
+          <span class="swap"><img src="assets/icons/arrow-circle-outline-accent.svg" width="40" height="40" alt=""><img
+              src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="site-footer" id="contacts">
+    <div class="container site-footer__inner">
+      <div class="footer-subscribe">
+        <p class="footer__tagline hide-mobile">Inspired by nature, perfected with care.</p>
+        <form class="subscribe" novalidate data-subscribe>
+          <label class="visually-hidden" for="subscribe-email">Email address</label>
+          <div class="subscribe__row">
+            <input class="subscribe__input" id="subscribe-email" name="email" type="email" placeholder="Email Address"
+              autocomplete="email" required>
+            <button class="subscribe__submit icon-btn" type="submit" aria-label="Subscribe">
+              <span class="swap"><img src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt=""><img
+                  src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+            </button>
+          </div>
+          <img class="subscribe__line hide-mobile" src="assets/icons/underline.svg" width="260" height="2" alt="">
+          <img class="subscribe__line only-mobile" src="assets/icons/underline-mobile.svg" width="108" height="1"
+            alt="">
+          <p class="subscribe__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <ul class="footer-socials" aria-label="Social media">
+        <li class="footer-socials__item footer-socials__item--instagram">
+          <a class="footer-socials__link" href="#" data-contact="instagram">
+            <span class="footer-socials__label">Instagram</span>
+            <span class="swap icon-btn hide-mobile"><img src="assets/icons/arrow-circle-white.svg" width="40"
+                height="40" alt=""><img src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+            <span class="footer-socials__icon footer-socials__icon--instagram only-mobile"><img
+                src="assets/icons/instagram.svg" width="18" height="18" alt=""></span>
+          </a>
+        </li>
+        <li class="footer-socials__item footer-socials__item--whatsapp">
+          <a class="footer-socials__link" href="#" data-contact="whatsapp">
+            <span class="footer-socials__label">Whatsapp</span>
+            <span class="swap icon-btn hide-mobile"><img src="assets/icons/arrow-circle-white.svg" width="40"
+                height="40" alt=""><img src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+            <img class="footer-socials__icon only-mobile" src="assets/icons/whatsapp.svg" width="40" height="40" alt="">
+          </a>
+        </li>
+        <li class="footer-socials__item footer-socials__item--telegram">
+          <a class="footer-socials__link" href="#" data-contact="telegram">
+            <span class="footer-socials__label">Telegram</span>
+            <span class="swap icon-btn hide-mobile"><img src="assets/icons/arrow-circle-white.svg" width="40"
+                height="40" alt=""><img src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
+            <span class="footer-socials__icon footer-socials__icon--telegram only-mobile"><img
+                src="assets/icons/telegram.svg" width="36" height="36" alt=""></span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="footer__made hide-mobile">Made with love in Ukraine.</p>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-nav__list">
+          <li><a class="footer-nav__link" href="#about">About us</a></li>
+          <li><a class="footer-nav__link" href="#services">Services</a></li>
+          <li><a class="footer-nav__link" href="#experts">Experts</a></li>
+          <li><a class="footer-nav__link" href="#philosophy">Philosophy</a></li>
+          <li><a class="footer-nav__link" href="#reviews">Reviews</a></li>
+        </ul>
+      </nav>
+
+      <p class="footer__tagline footer__tagline--mobile only-mobile">Inspired by nature, perfected with care.</p>
+    </div>
+
+    <div class="footer__wordmark" aria-hidden="true">
+      <span class="logo"><span>S</span><span class="logo__o">Ō</span><span>L</span><span
+          class="logo__ea">EA</span></span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Mobile / tablet menu
+       ===================================================================== -->
+  <dialog class="menu" id="mobile-menu" aria-label="Menu">
+    <div class="menu__panel">
+      <button class="close-btn menu__close" type="button" aria-label="Close menu" data-menu-close>
+        <img src="assets/icons/close-menu.svg" width="40" height="40" alt="">
+      </button>
+      <nav aria-label="Mobile">
+        <ul class="menu__list">
+          <li><a class="menu__link" href="#home">Home</a></li>
+          <li><a class="menu__link" href="#about">About us</a></li>
+          <li><a class="menu__link" href="#services">Services</a></li>
+          <li><a class="menu__link" href="#experts">Experts</a></li>
+          <li><a class="menu__link" href="#philosophy">Philosophy</a></li>
+          <li><a class="menu__link" href="#reviews">Reviews</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       Booking modal
+       ===================================================================== -->
+  <dialog class="modal" id="booking" aria-labelledby="booking-title" aria-describedby="booking-desc">
+    <div class="modal__panel">
+      <button class="close-btn modal__close" type="button" aria-label="Close booking form" data-booking-close>
+        <img src="assets/icons/close.svg" width="40" height="40" alt="">
+      </button>
+
+      <h2 class="h1 modal__title" id="booking-title">Book an Appointment</h2>
+      <p class="modal__desc" id="booking-desc">Choose your specialist and preferred time</p>
+
+      <form class="booking-form" novalidate data-booking-form>
+        <div class="booking-form__fields">
+          <div class="field select" data-select="service" data-placeholder="Service" data-required
+            data-error="Please choose a service.">
+            <span class="visually-hidden" id="service-label">Service</span>
+          </div>
+          <div class="field select" data-select="master" data-placeholder="Master">
+            <span class="visually-hidden" id="master-label">Master</span>
+          </div>
+          <div class="booking-form__row booking-form__row--compact">
+            <div class="field select select--compact" data-select="date" data-placeholder="Date" data-required
+              data-error="Choose a date.">
+              <span class="visually-hidden" id="date-label">Date</span>
+            </div>
+            <div class="field select select--compact" data-select="time" data-placeholder="Time" data-required
+              data-error="Choose a time.">
+              <span class="visually-hidden" id="time-label">Time</span>
+            </div>
+          </div>
+          <div class="booking-form__row booking-form__row--split">
+            <div class="field">
+              <label class="visually-hidden" for="booking-name">Name</label>
+              <input class="field__control" id="booking-name" name="name" type="text" placeholder="Name"
+                autocomplete="name" required minlength="2">
+              <p class="field__error">Please enter your name.</p>
+            </div>
+            <div class="field">
+              <label class="visually-hidden" for="booking-phone">Phone Number</label>
+              <input class="field__control" id="booking-phone" name="phone" type="tel" placeholder="Phone Number"
+                autocomplete="tel" inputmode="tel" required pattern="[0-9+()\-\s]{7,}">
+              <p class="field__error">Please enter a valid phone number.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn--primary booking-form__submit" type="submit">
+          Book Now
+          <img class="btn__icon" src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt="">
+        </button>
+      </form>
+
+      <div class="booking-success" hidden tabindex="-1" data-booking-success>
+        <p class="booking-success__title h2"></p>
+        <p class="booking-success__text">This page is a demo: no booking system is connected yet, so your request was
+          not sent.</p>
+        <button class="btn btn--primary" type="button" data-booking-close>
+          Close
+          <img class="btn__icon" src="assets/icons/arrow-circle-white.svg" width="40" height="40" alt="">
+        </button>
+      </div>
+    </div>
+  </dialog>
+</body>
+
+</html>

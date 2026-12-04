@@ -1,0 +1,2044 @@
+/* ==========================================================================
+   Sections — desktop values come from the 1920px Figma frame,
+   tablet (768–1199) and mobile (<768, 375px frame) overrides follow each block.
+   ========================================================================== */
+
+/* Shared media frame ------------------------------------------------------- */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  isolation: isolate;
+}
+
+.media picture,
+.media img {
+  width: 100%;
+  height: 100%;
+}
+
+.media img {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.media img.media--center {
+  object-position: center;
+}
+
+/* "Color Overlay" from Figma: #D8B99A with blend mode Hue */
+.media--tinted::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-white-03);
+  mix-blend-mode: hue;
+  pointer-events: none;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.section-head__text {
+  flex: none;
+  max-width: 356px;
+  font-size: var(--fs-body-2);
+}
+
+/* Horizontal carousels (tablet / mobile) */
+[data-carousel] {
+  scrollbar-width: none;
+}
+[data-carousel]::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-next {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.carousel-next .swap {
+  width: 40px;
+  height: 40px;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  height: 60px;
+}
+
+.site-header__logo {
+  --logo-size: 27.4px;
+  color: var(--c-white);
+}
+
+.site-nav {
+  margin-left: 54px;
+}
+
+.site-nav__list {
+  display: flex;
+  gap: 56px;
+}
+
+.site-nav__link {
+  color: var(--c-white-02);
+  font-size: 20px;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  color: var(--c-white-03);
+}
+
+.site-header__contacts {
+  margin-left: auto;
+}
+
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+@media (max-width: 1199.98px) {
+  .site-header {
+    top: 32px;
+  }
+  .site-nav,
+  .site-header__contacts {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .site-header {
+    top: 24px;
+  }
+  .site-header__inner {
+    height: 40px;
+  }
+  .site-header__logo {
+    --logo-size: 21.35px;
+  }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: clamp(720px, 50vw, 960px);
+  overflow: hidden;
+  background: var(--c-gray-02);
+  color: var(--c-white);
+}
+
+.hero__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36.3%; /* Figma crop: image top at -69.78% */
+}
+
+.hero__inner {
+  position: relative;
+  height: 100%;
+}
+
+.hero__content {
+  position: absolute;
+  left: var(--pad);
+  bottom: 74px;
+  width: 570px;
+}
+
+.hero__title {
+  max-width: 7.15em;
+  margin-left: -3px;
+  font-weight: 400;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--c-white);
+}
+
+.hero__subtitle {
+  width: 190px;
+  margin: 43px 0 0 220px;
+  font-size: 20px;
+  color: var(--c-white-02);
+}
+
+.hero__cta {
+  margin: 32px 0 0 220px;
+}
+
+.hero__text {
+  width: 475px;
+  margin-top: 108px;
+  font-size: 18px;
+  color: var(--c-beige-03);
+}
+
+/* Category cards (desktop only) */
+.hero-cards {
+  position: absolute;
+  right: var(--pad);
+  bottom: 27px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.hero-card__link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  border-radius: var(--radius);
+}
+
+.hero-card__label {
+  color: var(--c-white);
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+/* Accordion: one card is expanded (224 x 172, Figma "Card 1"),
+   the others are collapsed (172 x 172). See initHeroCards() in main.js. */
+.hero-card__media {
+  position: relative;
+  display: block;
+  width: 172px;
+  height: 172px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  transition: width var(--t-med) var(--ease);
+}
+
+.hero-card.is-expanded .hero-card__media {
+  width: 224px;
+}
+
+/* The <picture> wrapper must fill the frame, otherwise the image's
+   height: 100% has nothing to resolve against and falls back to the
+   photo's own aspect ratio (cropped or leaving an empty strip). */
+.hero-card__media picture {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center bottom;
+  transition:
+    transform var(--t-med) var(--ease),
+    opacity var(--t-med) var(--ease);
+}
+
+.hero-card:first-child .hero-card__img {
+  object-position: center;
+}
+
+.hero-card.is-expanded .hero-card__img {
+  opacity: 0.7;
+}
+
+.hero-card__link:hover .hero-card__img,
+.hero-card__link:focus-visible .hero-card__img {
+  transform: scale(1.04);
+}
+
+.hero-card__text {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  width: 96px;
+  color: var(--c-white);
+  font-size: 17px;
+}
+
+.hero-card__arrow {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+}
+
+/* Description and arrow fade out at once when a card collapses and fade in
+   once the card has widened. */
+.hero-card__text,
+.hero-card__arrow {
+  opacity: 0;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.hero-card.is-expanded .hero-card__text,
+.hero-card.is-expanded .hero-card__arrow {
+  opacity: 1;
+  transition-delay: 150ms;
+}
+
+@media (max-width: 1199.98px) {
+  .hero {
+    height: max(720px, min(100svh, 960px));
+  }
+  .hero-cards {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    height: 812px;
+  }
+
+  .hero__bg img {
+    left: -114.97%;
+    top: -28.09%;
+    width: 233%;
+    height: 148.61%;
+    max-width: none;
+    object-position: center;
+  }
+
+  .hero__content {
+    position: relative;
+    left: 0;
+    bottom: auto;
+    width: auto;
+    padding-top: 225px;
+  }
+
+  .hero__title {
+    max-width: 284px;
+    margin-left: -2px;
+  }
+
+  .hero__subtitle {
+    width: 143px;
+    margin: 23px 0 0 67px;
+    font-size: 15px;
+  }
+
+  .hero__cta {
+    margin: 141px 0 0;
+  }
+
+  .hero__text {
+    width: auto;
+    max-width: 276px;
+    margin: 60px 0 0 67px;
+    font-size: 15px;
+  }
+}
+
+/* ==========================================================================
+   About Us
+   ========================================================================== */
+.about {
+  padding: 98px 0 71px;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 450fr 549fr 712fr;
+  column-gap: 24px;
+  align-items: start;
+}
+
+.about__lead {
+  max-width: 246px;
+  margin-top: 39px;
+  font-size: 20px;
+}
+
+.about__room {
+  margin-top: 24px;
+  aspect-ratio: 450 / 287;
+}
+
+.about__text {
+  max-width: 356px;
+  margin-top: 54px;
+}
+
+.about__col--center {
+  padding-top: 37px;
+}
+
+.about-visual {
+  position: relative;
+  aspect-ratio: 549 / 547;
+  container-type: inline-size;
+}
+
+.about-visual__card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24.31%;
+  height: 71.3%;
+  border-radius: var(--radius);
+  background: var(--gradient-soft);
+}
+
+.about-visual__wheat {
+  position: absolute;
+  top: 0;
+  left: 8.74%;
+  width: 69.2%;
+  height: 100%;
+}
+
+.about-visual__wheat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.about-visual__logo {
+  --logo-size: 6.237cqw;
+  --logo-ea: -0.01em;
+  position: absolute;
+  left: 64.66%;
+  top: 79.16%;
+  color: var(--c-beige-04);
+}
+
+.about__col--right {
+  display: flex;
+  flex-direction: column;
+  padding-top: 104px;
+}
+
+.about__atmosphere {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  align-self: flex-end;
+  width: 185px;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.about__create {
+  max-width: 356px;
+  margin-top: 12px;
+}
+
+.about__interior {
+  margin-top: 54px;
+  aspect-ratio: 712 / 385;
+}
+
+@media (max-width: 1199.98px) {
+  .about {
+    padding: 80px 0;
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    row-gap: 56px;
+  }
+
+  .about__col--right {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px 32px;
+    padding-top: 0;
+  }
+
+  .about__atmosphere {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .about__create {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+  .about__interior {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .about {
+    padding: 56px 0 46px;
+  }
+
+  .about__grid {
+    display: block;
+  }
+
+  .about__lead {
+    max-width: 251px;
+    margin-top: 19px;
+    font-size: 18px;
+  }
+
+  .about__room {
+    margin-top: 40px;
+    aspect-ratio: 343 / 219;
+  }
+
+  .about__text {
+    max-width: 287px;
+    margin-top: 40px;
+  }
+
+  .about__col--center {
+    padding-top: 32px;
+  }
+
+  .about-visual {
+    aspect-ratio: 343 / 315;
+  }
+
+  .about-visual__card {
+    top: 19.68%;
+    height: 77.46%;
+  }
+
+  .about-visual__wheat {
+    left: 8.75%;
+    width: 69.1%;
+  }
+  .about-visual__wheat img {
+    object-position: 50% 65%;
+  }
+  .about-visual__logo {
+    left: 63.79%;
+    top: 79.21%;
+  }
+
+  .about__col--right {
+    display: flex;
+    padding-top: 0;
+  }
+  .about__atmosphere {
+    display: none;
+  }
+  .about__interior {
+    order: 1;
+    margin-top: 56px;
+    aspect-ratio: 343 / 185;
+  }
+  .about__create {
+    order: 2;
+    max-width: 287px;
+    margin-top: 40px;
+  }
+}
+
+/* ==========================================================================
+   What we Offer
+   ========================================================================== */
+.services {
+  padding: 32px 0 96px;
+}
+
+.services__title {
+  max-width: 6em;
+  margin-left: -2px;
+}
+
+.services__head .section-head__text {
+  margin-top: 44px;
+}
+
+.services__list {
+  max-width: 1320px;
+  margin: 89px auto 0;
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.service__media {
+  grid-column: 2;
+  grid-row: 1;
+  aspect-ratio: 660 / 560;
+}
+
+.service__body {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: 40px;
+}
+
+.service--reverse .service__media {
+  grid-column: 1;
+}
+
+.service--reverse .service__body {
+  grid-column: 2;
+  align-items: flex-end;
+  padding: 0 0 0 40px;
+  text-align: right;
+}
+
+.service__text {
+  max-width: 401px;
+  margin-top: 22px;
+}
+
+.service__body .btn {
+  margin-top: 32px;
+}
+
+@media (max-width: 1199.98px) {
+  .services {
+    padding: 80px 0;
+  }
+  .services__list {
+    margin-top: 56px;
+  }
+  .service__body {
+    padding-right: 32px;
+  }
+  .service--reverse .service__body {
+    padding-left: 32px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .services {
+    padding: 56px 0;
+  }
+
+  .services__title {
+    max-width: 4.1em;
+    margin-left: 0;
+  }
+
+  .services__list {
+    display: grid;
+    row-gap: 56px;
+    margin-top: 57px;
+  }
+
+  .service {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .service__media {
+    aspect-ratio: 343 / 281;
+  }
+
+  .service__body,
+  .service--reverse .service__body {
+    align-items: stretch;
+    padding: 0;
+    text-align: left;
+  }
+
+  .service__title {
+    margin: 40px 0 0 67px;
+  }
+
+  .service__text {
+    max-width: 220px;
+    margin: 16px 0 0 67px;
+  }
+}
+
+/* ==========================================================================
+   Our Experts
+   ========================================================================== */
+.experts {
+  padding: 78px 0 108px;
+  /* Figma baseline placement for every text in this section (see tokens.css) */
+  font-family: 'Fixel Display Figma', var(--font);
+}
+
+.experts__head {
+  max-width: 1725px;
+  margin-left: -4px;
+}
+
+.experts__head .section-head__text {
+  max-width: 317px;
+  margin-top: 62px;
+}
+
+.experts__stage {
+  position: relative;
+  margin-top: 3px; /* head height is set by the 6-line description (Figma: cards at y251) */
+  container-type: inline-size;
+}
+
+.experts__watermark {
+  font-family: var(--font);
+  top: -0.11cqw; /* Figma 1:103: glyph tops S 304 / L 307 from the section top at 1920 */
+  left: 26.53%;
+  font-size: 16.96cqw;
+  line-height: 0.84;
+}
+
+/* Figma: the Ō advance is 6px tighter than -0.045em (L starts at x1014, not 1021) */
+.experts__watermark > .logo__o {
+  letter-spacing: -0.06em;
+}
+
+.experts__list {
+  /* Figma row: 452 + 4 x 295 = 1632px of cards + 89px of gaps
+     (24 / 19 / 24 / 22, set per card below) = 1721px. --k is 1px at full size. */
+  --k: calc((min(100cqw, 1721px) - 89px) / 1632);
+  /* One timing for every hover property */
+  --expert-t: 400ms ease-out;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  max-width: 1721px;
+}
+
+.expert {
+  position: relative;
+  flex: 295 1 0;
+  height: calc(var(--k) * 342);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #f5f6f6; /* the photos' own backdrop colour (sampled) */
+  /* Bottom-aligned: the active card grows only up and sideways */
+  transition: flex-grow var(--expert-t), height var(--expert-t);
+}
+
+/* Figma's gaps between cards 1-2, 2-3, 3-4, 4-5 (desktop only) */
+@media (min-width: 1200px) {
+  .expert:nth-child(2) { margin-left: 24px; }
+  .expert:nth-child(3) { margin-left: 19px; }
+  .expert:nth-child(4) { margin-left: 24px; }
+  .expert:nth-child(5) { margin-left: 22px; }
+}
+
+.expert.is-active {
+  flex-grow: 452;
+  height: calc(var(--k) * 529);
+}
+
+/* Figma stretches each whole photo to its card (verified pixel by pixel).
+   Here every photo is fitted to the card HEIGHT instead, with its own
+   proportions: the vertical scale is exactly Figma's, so head, face and
+   shoulders sit at the same heights as in Figma; only Figma's horizontal
+   squeeze is dropped. Portraits narrower than the card sit on their own
+   backdrop colour; Emma's landscape photo is trimmed at the sides. The photo
+   scales with the card height while it animates, so the composition never
+   changes. */
+.expert__img {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center; /* centred, overflowing equally on both sides */
+  align-items: flex-end;
+}
+
+.expert__img img {
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+/* Tablet/desktop: photos are the Figma frame exports (2x), already cropped to
+   the card (452x529 for Emma, 295x342 for the rest), so they fill the card */
+@media (min-width: 768px) {
+  .expert__img:not(.expert__img--active) img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.expert__img--active {
+  opacity: 0;
+  transition: opacity var(--expert-t);
+}
+
+/* Sophia's and Chloe's portraits are narrower than the active card (386 of 452
+   at full size), which left card-coloured strips and the photo's hard side
+   edges (plus Chloe's semi-transparent first columns) in view. Each photo is
+   scaled just enough for its opaque width to cover the card, from the top of
+   the head, so the space above the head stays as it was; the cut-off parts of
+   the shoulders go behind the info bar. */
+.expert[data-expert='sophia'] .expert__img--active img {
+  transform: scale(1.18);
+  transform-origin: 50% 5.86%; /* head top: row 60 of 1024 */
+}
+
+.expert[data-expert='chloe'] .expert__img--active img {
+  transform: scale(1.19);
+  transform-origin: 50% 2.73%; /* head top: row 28 of 1024 */
+}
+
+.expert.is-active .expert__img--active {
+  opacity: 1;
+}
+
+.expert__select {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.expert.is-active .expert__select {
+  cursor: default;
+}
+
+/* The info bar (with its Book arrow) sits above the card-wide select button */
+.expert.is-active .expert__info {
+  z-index: 4;
+}
+
+/* Info bar. Figma: the name starts 16px below the top of the bar in both
+   states; the bar is 64px (static) / 117px (active). The text is laid out at
+   fixed widths taken from the active Figma card (title 452 - 2 x 56, text 373),
+   not from the animating card width, so nothing re-wraps while a card grows or
+   shrinks (centered, so it also sits correctly in a static card). The
+   description row opens via grid-template-rows 0fr → 1fr, so the bar grows
+   smoothly instead of snapping. */
+.expert__info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  /* The column stays card-wide and "unsafe" keeps the fixed-width text box
+     centered where it is wider than a static card (the default would fall
+     back to start alignment). */
+  justify-items: unsafe center;
+  padding: 16px 16px 14px;
+  border-radius: var(--radius);
+  background: var(--c-main);
+  color: var(--c-white-02);
+  text-align: center;
+}
+
+/* One size and one fixed width in every state, so the name/role never
+   re-wraps while a card animates. The width fits a static card (295 - 2 x 16)
+   and stays 68px clear of both edges of the active card (16px arrow inset +
+   40px arrow + 12px gap), so the Book arrow never touches the text. */
+.expert__name {
+  width: min(calc(var(--k) * 295 - 32px), calc(var(--k) * 452 - 136px));
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.expert__role {
+  display: block;
+}
+
+.expert__desc {
+  width: calc(var(--k) * 373);
+  min-height: 0;
+  overflow: hidden;
+  font-size: 18px;
+  opacity: 0;
+}
+
+/* Spacer inside the collapsing row (Figma: 11px between name and text) */
+.expert__desc::before {
+  content: '';
+  display: block;
+  height: 11px;
+}
+
+.expert.is-active .expert__desc {
+  opacity: 1;
+}
+
+.expert__book {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--expert-t), visibility var(--expert-t);
+}
+
+.expert.is-active .expert__book {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Desktop hover row. The row is as tall as the active card, so nothing below
+   moves. The info bar has the same height in both states: in a static card it
+   sits lower by the description's height (--desc-h, measured in main.js) and
+   the card clips it; in the active card it slides up and the description
+   fades in. No text box changes size. */
+@media (min-width: 1200px) {
+  .experts__list {
+    height: calc(var(--k) * 529);
+  }
+
+  .expert__info {
+    translate: 0 var(--desc-h, 47px);
+    transition: translate var(--expert-t);
+  }
+
+  .expert.is-active .expert__info {
+    translate: 0 0;
+  }
+
+  .expert__desc {
+    visibility: hidden;
+    transition: opacity var(--expert-t), visibility var(--expert-t);
+  }
+
+  .expert.is-active .expert__desc {
+    visibility: visible;
+  }
+
+  /* Text scales with the cards (--k), so the Figma proportions hold at every
+     desktop width: static name/role 17, active name/role 20, description 18.
+     The name keeps one layout size (17k, fixed 263k box: one line for
+     "Cosmetologist Skincare Therapist") and the active card scales it up
+     to 20k with a transform, so nothing re-wraps or jumps while it animates.
+     Bar: 16 + 34 + 14 = 64 static, 16 + 34 + 17 (11 gap + 6 growth of the
+     scaled name) + 36 + 14 = 117 active, all x k, as in Figma. */
+  .expert__info {
+    padding: calc(var(--k) * 16) calc(var(--k) * 16) calc(var(--k) * 14);
+  }
+
+  .expert__name {
+    width: calc(var(--k) * 263);
+    font-size: calc(var(--k) * 17);
+    transform-origin: 50% 0;
+    transition: transform var(--expert-t);
+  }
+
+  .expert.is-active .expert__name {
+    transform: scale(calc(20 / 17));
+  }
+
+  .expert__desc {
+    font-size: calc(var(--k) * 18);
+  }
+
+  .expert__desc::before {
+    height: calc(var(--k) * 17);
+  }
+}
+
+/* Tablet + mobile: swipeable carousel, every card shows its description */
+@media (max-width: 1199.98px) {
+  .experts {
+    padding: 80px 0;
+  }
+  .experts__head {
+    margin-left: 0;
+  }
+  .experts__stage {
+    margin-top: 56px;
+  }
+  .experts__watermark {
+    display: none;
+  }
+
+  .experts__list {
+    align-items: stretch;
+    gap: 15px;
+    max-width: none;
+    margin-right: calc(-1 * var(--pad));
+    padding-right: var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    overscroll-behavior-x: contain;
+  }
+
+  .expert,
+  .expert.is-active {
+    flex: 0 0 320px;
+    height: 350px;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+
+  .expert__select {
+    display: none;
+  }
+  .expert__img--active {
+    display: none;
+  }
+
+  .expert__info,
+  .expert.is-active .expert__info {
+    grid-template-rows: auto 1fr;
+    min-height: 76px;
+    align-content: start;
+    padding: 9px 20px 10px;
+    transition: none;
+  }
+
+  .expert__name,
+  .expert.is-active .expert__name {
+    width: auto;
+    font-size: 15px;
+    transition: none;
+  }
+
+  .expert__desc,
+  .expert.is-active .expert__desc {
+    width: auto;
+    max-width: 210px;
+    font-size: 12px;
+    opacity: 1;
+    transition: none;
+  }
+
+  .expert__desc::before {
+    height: 4px;
+  }
+
+  .expert__book,
+  .expert.is-active .expert__book {
+    display: none;
+  }
+
+  .experts__next {
+    display: block;
+    margin: 24px 18px 0 auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .experts {
+    padding: 56px 0 54px;
+  }
+  .experts__head .h1 {
+    margin-left: -1px;
+  }
+  .experts__stage {
+    margin-top: 48px;
+  }
+
+  /* Swipe-only carousel, edge to edge: the row spans the full screen and its
+     16px padding-left equals scroll-padding-left, so the first card lines up
+     with the title and every card snaps to that same left edge. */
+  .experts__list {
+    display: flex;
+    gap: 15px;
+    margin-right: calc(-1 * var(--pad));
+    margin-left: calc(-1 * var(--pad));
+    /* room after the last card so it can snap to the left edge too */
+    padding-right: calc(100vw - 272px - var(--pad));
+    padding-left: var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--pad);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  /* Figma mobile card: 272 x 297, 15px gap; the next card peeks in at the right */
+  .expert,
+  .expert.is-active {
+    flex: 0 0 272px;
+    width: 272px;
+    height: 297px;
+    scroll-snap-align: start;
+  }
+
+  /* Every portrait is pre-cropped to the card ratio with the same head size
+     and eye line (assets/images/experts/mobile), so all five match */
+  .expert__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .expert__info,
+  .expert.is-active .expert__info {
+    min-height: 69px;
+    padding: 8px 16px;
+  }
+
+  /* Figma mobile "Body 2 mob": 13px / 500 / line-height 1 / -0.05em, 200px box */
+  .expert__name,
+  .expert.is-active .expert__name {
+    max-width: 200px;
+    font-size: 13px;
+  }
+
+  .expert__desc,
+  .expert.is-active .expert__desc {
+    max-width: 170px;
+    font-size: 10px;
+  }
+
+  /* Figma mobile arrow: outline circle + brown arrow only. The filled hover
+     image would stick after a tap on touch screens, so it is not used here. */
+  .experts__next .swap img + img {
+    display: none;
+  }
+
+  .experts__next:is(:hover, :focus-visible, :active) > .swap img:first-child {
+    opacity: 1;
+  }
+
+  .experts__next:active {
+    opacity: 0.7;
+  }
+
+  .experts__next:focus-visible {
+    outline: 2px solid var(--c-main);
+    outline-offset: 2px;
+  }
+
+  /* Figma mobile: name box 374–400; description ink starts at 407 */
+  .expert__desc::before {
+    height: 7px;
+  }
+}
+
+/* ==========================================================================
+   Our Philosophy
+   ========================================================================== */
+.philosophy {
+  padding: 102px 0 206px;
+}
+
+.philosophy__title {
+  white-space: nowrap;
+}
+
+.philosophy__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 106px;
+}
+
+.philosophy__card {
+  position: relative;
+  aspect-ratio: 860 / 490;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--gradient-soft);
+  container-type: inline-size;
+}
+
+.philosophy__watermark {
+  --logo-ea: -0.03em;
+  top: 2.907cqw;
+  left: -1.395cqw;
+  font-size: 32.19cqw;
+}
+
+.philosophy__body {
+  position: absolute;
+  left: 25.58%;
+  bottom: 5.81cqw;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.philosophy__subtitle {
+  max-width: 231px;
+}
+
+.philosophy__text {
+  max-width: 322px;
+  margin-top: 22px;
+}
+
+.philosophy__body .btn {
+  margin-top: 32px;
+}
+
+.philosophy__media {
+  aspect-ratio: 860 / 490;
+}
+
+@media (max-width: 1199.98px) {
+  .philosophy {
+    padding: 80px 0 100px;
+  }
+  .philosophy__grid {
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .philosophy__card {
+    aspect-ratio: auto;
+    min-height: 380px;
+  }
+  .philosophy__media {
+    aspect-ratio: auto;
+    min-height: 380px;
+  }
+  .philosophy__body {
+    left: 32px;
+    right: 24px;
+    bottom: 32px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .philosophy {
+    padding: 13px 0 55px;
+  }
+
+  .philosophy__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 56px;
+  }
+
+  .philosophy__media {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 343 / 195;
+  }
+
+  .philosophy__card {
+    min-height: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+  }
+
+  .philosophy__watermark {
+    display: none;
+  }
+
+  .philosophy__body {
+    position: static;
+    align-items: stretch;
+    padding-top: 40px;
+  }
+
+  .philosophy__subtitle {
+    max-width: 220px;
+  }
+
+  .philosophy__text {
+    max-width: 287px;
+    margin-top: 16px;
+  }
+}
+
+/* ==========================================================================
+   What our clients say
+   ========================================================================== */
+.reviews {
+  padding: 47px 0 146px;
+}
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.reviews__title {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  max-width: 4.8em;
+}
+
+.reviews__list,
+.review {
+  display: contents;
+}
+
+.reviews__list.is-switching .review__media,
+.reviews__list.is-switching .review__body {
+  opacity: 0;
+}
+
+.review__media,
+.review__body {
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.review__media {
+  aspect-ratio: 587 / 429;
+}
+
+.review--flip .review__media img {
+  transform: scaleX(-1);
+}
+
+.review__body {
+  align-self: end;
+  padding-bottom: 32px;
+}
+
+.review__name {
+  white-space: nowrap;
+}
+
+.review__body .stars {
+  margin-top: 16px;
+}
+
+.review__text {
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.review__more {
+  display: none;
+}
+
+/* Slot positions (desktop staggered layout) */
+.review[data-slot="1"] .review__body {
+  grid-column: 1;
+  grid-row: 1;
+}
+.review[data-slot="1"] .review__media {
+  grid-column: 1;
+  grid-row: 2;
+}
+.review[data-slot="1"] .review__text {
+  max-width: 289px;
+}
+
+.review[data-slot="2"] .review__media {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin-top: 129px;
+}
+.review[data-slot="2"] .review__body {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 0 0 0 30.03%;
+}
+.review[data-slot="2"] .review__text {
+  max-width: 231px;
+}
+
+.review[data-slot="3"] .review__body {
+  grid-column: 3;
+  grid-row: 1;
+  padding-left: 39.35%;
+}
+.review[data-slot="3"] .review__media {
+  grid-column: 3;
+  grid-row: 2;
+}
+.review[data-slot="3"] .review__text {
+  max-width: 277px;
+}
+
+/* Arrow · · · arrow control (original Figma SVGs; hover variants swap in) */
+.slider-control {
+  position: relative;
+  width: 140px;
+  height: 32px;
+  margin: 88px auto 0;
+  background: url("../assets/icons/slider-control.svg") center / 140px 32px
+    no-repeat;
+}
+
+.slider-control:has(.slider-control__btn--prev:is(:hover, :focus-visible)) {
+  background-image: url("../assets/icons/slider-control-hover-left.svg");
+}
+
+.slider-control:has(.slider-control__btn--next:is(:hover, :focus-visible)) {
+  background-image: url("../assets/icons/slider-control-hover-right.svg");
+}
+
+.slider-control__btn {
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.slider-control__btn--prev {
+  left: 0;
+}
+.slider-control__btn--next {
+  right: 0;
+}
+
+/* Tablet + mobile: swipeable cards with overlapping info bar */
+@media (max-width: 1199.98px) {
+  .reviews {
+    padding: 80px 0;
+  }
+  .reviews__grid {
+    display: block;
+  }
+
+  .reviews__list {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 60px calc(-1 * var(--pad)) 0 0;
+    padding-right: var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .review {
+    position: relative;
+    display: block;
+    flex: 0 0 333px;
+    min-height: 208px;
+    padding: 80px 0 0 156px;
+    scroll-snap-align: start;
+  }
+
+  .review__media,
+  .review[data-slot] .review__media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 252px;
+    height: 184px;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  .review--flip-mobile .review__media img {
+    transform: scaleX(-1);
+  }
+
+  .review__body,
+  .review[data-slot] .review__body {
+    position: relative;
+    z-index: 1;
+    width: 177px;
+    min-height: 128px;
+    padding: 16px 16px 19px; /* 16+15+6.67+11.67+7.67+4x13+19 = Figma's 128 */
+    border-radius: var(--radius);
+    background: var(--gradient-soft);
+  }
+
+  .review__name {
+    font-size: 15px;
+  }
+
+  .review__body .stars {
+    width: 77px;
+    height: 11.67px;
+    margin-top: 6.67px; /* Figma: stars at +37.67 in the bar */
+  }
+
+  .review__text,
+  .review[data-slot] .review__text {
+    max-width: 121px; /* Figma text box */
+    margin-top: 7.67px; /* Figma: text at +57 in the bar */
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+  }
+
+  /* Keep the 4th (clamped) line clear of "more": a right float that only
+     occupies line 4 (shape-outside cuts away lines 1-3). 38px = text right
+     edge (121) - "more" (+114 from text) + Figma's 32px gap before it. */
+  .review__text p::before {
+    content: "";
+    float: right;
+    width: 38px;
+    height: 4em;
+    shape-outside: inset(3em 0 0 0);
+  }
+
+  .review.is-expanded .review__text p::before {
+    display: none;
+  }
+
+  .review.is-expanded .review__text {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+  }
+
+  .review.is-expanded .review__body {
+    min-height: 151px;
+  }
+
+  .review__more {
+    position: absolute;
+    left: 130px; /* Figma: "more" at +130 / +108 in the 177x128 bar */
+    bottom: 7px;
+    display: block;
+    color: var(--c-gray);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .slider-control {
+    display: none;
+  }
+
+  .reviews__next {
+    display: block;
+    margin: 64px 18px 0 auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .reviews {
+    padding: 61px 0 64px;
+  }
+  .reviews__title {
+    max-width: 4.75em;
+  }
+  /* Mobile photos are Figma 2x exports, already mirrored as in the layout */
+  .review .review__media img {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-main);
+  color: var(--c-white-02);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--c-white);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: 475fr 404fr 525fr 356fr;
+  align-items: start;
+  padding-top: 86px;
+}
+
+.footer__tagline {
+  max-width: 181px;
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+.subscribe {
+  width: 260px;
+  margin-top: 14px;
+}
+
+.subscribe__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+}
+
+.subscribe__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-white-02);
+  font-size: 20px;
+  outline: none;
+}
+
+.subscribe__input::placeholder {
+  color: var(--c-white-02);
+  opacity: 1;
+}
+
+.subscribe:focus-within .subscribe__line {
+  opacity: 0.6;
+}
+
+.subscribe__line {
+  width: 260px;
+  height: 2px;
+  margin-top: 14px;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.subscribe__status {
+  min-height: 1em;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.footer-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-socials__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 20px;
+}
+
+.footer-socials__label {
+  width: 101px;
+}
+
+.footer-socials__link[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.footer__made {
+  max-width: 127px;
+  margin-top: 12px;
+  font-size: 18px;
+}
+
+.footer-nav {
+  margin-top: 10px;
+}
+
+.footer-nav__list {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-template-columns: 135px auto;
+  grid-auto-flow: column;
+  row-gap: 16px;
+}
+
+.footer-nav__link {
+  font-size: 22px;
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.footer-nav__link:hover,
+.footer-nav__link:focus-visible {
+  color: var(--c-beige-04);
+}
+
+.footer__wordmark {
+  --wm: min(29.065vw, 558px);
+  display: flex;
+  justify-content: center;
+  /* Measured against the Figma render: letters end 30px above the footer
+     bottom; the macron rises into the margin above. */
+  height: calc(var(--wm) * 0.9409);
+  margin-top: calc(124px + var(--wm) * 0.1272);
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer__wordmark .logo {
+  --logo-size: var(--wm);
+  color: var(--c-beige-04);
+}
+
+@media (max-width: 1199.98px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 48px;
+    padding-top: 64px;
+  }
+
+  .footer__wordmark {
+    margin-top: 80px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+    padding-top: 28px;
+  }
+
+  .footer-nav {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin-top: 12px;
+  }
+
+  .footer-nav__list {
+    grid-template-rows: none;
+    grid-template-columns: none;
+    grid-auto-flow: row;
+    row-gap: 16px;
+  }
+
+  .footer-nav__link {
+    font-size: 15px;
+  }
+
+  .footer-subscribe {
+    grid-column: 2;
+    grid-row: 1;
+    width: 173px;
+  }
+
+  .subscribe {
+    width: 156px;
+    margin: 0 0 0 2px;
+  }
+
+  .subscribe__input {
+    font-size: 15px;
+  }
+
+  .subscribe__line {
+    width: 108px;
+    height: 1px;
+    margin-top: -5px;
+  }
+
+  .subscribe__status {
+    position: absolute;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .footer-socials {
+    grid-column: 2;
+    grid-row: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 29px;
+    margin-top: 73px;
+  }
+
+  .footer-socials__item--whatsapp {
+    order: 1;
+  }
+  .footer-socials__item--telegram {
+    order: 2;
+  }
+  .footer-socials__item--instagram {
+    order: 3;
+  }
+
+  .footer-socials__link {
+    gap: 0;
+  }
+
+  .footer-socials__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .footer-socials__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    transition: opacity var(--t-fast) var(--ease);
+  }
+
+  .footer-socials__link:hover .footer-socials__icon {
+    opacity: 0.75;
+  }
+
+  .footer-socials__icon--instagram {
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--c-white);
+    border-radius: 27px;
+  }
+
+  .footer-socials__icon--instagram img {
+    width: 17.6px;
+    height: 17.6px;
+  }
+  .footer-socials__icon--telegram img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .footer__tagline--mobile {
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: 90px;
+    margin: 96px -1px 0 0;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .footer__wordmark {
+    --wm: 28.99vw;
+    height: calc(var(--wm) * 1.1405);
+    margin-top: -10px;
+  }
+}
+
+/* ==========================================================================
+   Mobile / tablet menu (dialog)
+   ========================================================================== */
+.menu {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 16px;
+  background: var(--c-main);
+}
+
+.menu[open] {
+  animation: fade-in var(--t-med) var(--ease);
+}
+
+.menu__panel {
+  position: relative;
+  height: 100%;
+  padding: 120px 24px 40px 43px;
+  overflow-y: auto;
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+.menu__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.menu__link {
+  display: inline-flex;
+  align-items: center;
+  width: 245px;
+  height: 48px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 52px;
+  color: var(--c-main);
+  font-size: 32px;
+  transition: background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.menu__link[aria-current="true"],
+.menu__link:active {
+  border-color: var(--c-main);
+  background: var(--c-main);
+  color: var(--c-white);
+}
+
+@media (hover: hover) {
+  .menu__link:hover:not([aria-current="true"]) {
+    border-color: var(--c-main);
+  }
+}
+
+/* ==========================================================================
+   Booking modal (dialog)
+   ========================================================================== */
+.modal {
+  width: min(1095px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+.modal::backdrop {
+  background: var(--overlay-modal);
+}
+
+.modal[open] {
+  animation: modal-in var(--t-med) var(--ease);
+}
+
+.modal__panel {
+  position: relative;
+  padding: 58px 40px 101px;
+  text-align: center;
+}
+
+.modal__close {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+}
+
+.modal__title {
+  white-space: nowrap;
+}
+
+.modal__desc {
+  margin-top: 24px;
+  font-size: 20px;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+  margin: 72px auto 0;
+  text-align: left;
+}
+
+.booking-form__fields {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+}
+
+.booking-form__row--compact {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.select--compact {
+  width: auto;
+  min-width: 124px;
+}
+
+.select--compact .select__panel {
+  min-width: 100%;
+  width: max-content;
+}
+
+.booking-form__row--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.booking-form__submit {
+  margin-top: 80px;
+}
+
+.booking-success {
+  padding-top: 56px;
+}
+
+.booking-success__text {
+  max-width: 420px;
+  margin: 16px auto 0;
+}
+
+.booking-success .btn {
+  margin-top: 40px;
+}
+
+@media (max-width: 767.98px) {
+  .modal__panel {
+    padding: 64px 16px 32px;
+  }
+  .modal__close {
+    top: 16px;
+    right: 16px;
+  }
+  .modal__title {
+    white-space: normal;
+  }
+  .modal__desc {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+  .booking-form {
+    margin-top: 40px;
+  }
+
+  .booking-form__row--compact {
+    gap: 16px;
+  }
+  .booking-form__row--compact .select {
+    flex: 1;
+    min-width: 0;
+  }
+  .booking-form__row--split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .field__control {
+    font-size: 15px;
+  }
+  .select__option {
+    font-size: 18px;
+  }
+  .booking-form__submit {
+    margin-top: 40px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

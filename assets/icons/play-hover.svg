@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Play Button">
+<g id="Ellipse 479">
+<circle cx="36" cy="36" r="36" fill="#9A6649"/>
+<circle cx="36" cy="36" r="35" stroke-width="2" stroke="white" stroke-opacity="0.5"/>
+</g>
+<g id="Polygon 1">
+<use xlink:href="#stroke0_0_4" fill="white"/>
+<mask id="stroke1_0_4" fill="white">
+<use xlink:href="#stroke0_0_4"/>
+</mask>
+<path d="M30 27.3397V44.6603C30 45.4301 30.8333 45.9112 31.5 45.5263L46.5 36.866C47.1667 36.4811 47.1667 35.5189 46.5 35.134L31.5 26.4737C30.8333 26.0888 30 26.5699 30 27.3397Z" stroke-width="2" stroke="white" mask="url(#stroke1_0_4)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_4" d="M46.5 35.134C47.1667 35.5189 47.1667 36.4811 46.5 36.866L31.5 45.5263C30.8333 45.9112 30 45.4301 30 44.6603V27.3397C30 26.5699 30.8333 26.0888 31.5 26.4737L46.5 35.134Z"/>
+</defs>
+</svg>
