@@ -709,7 +709,7 @@
 
 .experts__stage {
   position: relative;
-  margin-top: 3px; /* head height is set by the 6-line description (Figma: cards at y251) */
+  margin-top: 40px; /* Figma: at least 40px between the description and the active card's top */
   container-type: inline-size;
 }
 
@@ -728,7 +728,10 @@
 
 .experts__list {
   /* Figma row: 452 + 4 x 295 = 1632px of cards + 89px of gaps
-     (24 / 19 / 24 / 22, set per card below) = 1721px. --k is 1px at full size. */
+     (4 equal gaps of 22.25px, desktop) = 1721px. --k is 1px at full size.
+     Every card has the same width in each state (active 452k, static 295k)
+     and the gaps never change, so the row keeps one width and stays centred
+     in the container whichever card is active. */
   --k: calc((min(100cqw, 1721px) - 89px) / 1632);
   /* One timing for every hover property */
   --expert-t: 400ms ease-out;
@@ -737,6 +740,7 @@
   display: flex;
   align-items: flex-end;
   max-width: 1721px;
+  margin-inline: auto;
 }
 
 .expert {
@@ -750,12 +754,11 @@
   transition: flex-grow var(--expert-t), height var(--expert-t);
 }
 
-/* Figma's gaps between cards 1-2, 2-3, 3-4, 4-5 (desktop only) */
+/* One gap between every pair of cards (desktop only) */
 @media (min-width: 1200px) {
-  .expert:nth-child(2) { margin-left: 24px; }
-  .expert:nth-child(3) { margin-left: 19px; }
-  .expert:nth-child(4) { margin-left: 24px; }
-  .expert:nth-child(5) { margin-left: 22px; }
+  .experts__list {
+    gap: 22.25px;
+  }
 }
 
 .expert.is-active {
@@ -806,9 +809,11 @@
    edges (plus Chloe's semi-transparent first columns) in view. Each photo is
    scaled just enough for its opaque width to cover the card, from the top of
    the head, so the space above the head stays as it was; the cut-off parts of
-   the shoulders go behind the info bar. */
+   the shoulders go behind the info bar.
+   Sophia: opaque columns 0-746 of 748, so 452 / (529 x 747 / 1024) = 1.1713,
+   rounded up to 1.172 (the minimum with no strips, until a wider photo). */
 .expert[data-expert='sophia'] .expert__img--active img {
-  transform: scale(1.18);
+  transform: scale(1.172);
   transform-origin: 50% 5.86%; /* head top: row 60 of 1024 */
 }
 
