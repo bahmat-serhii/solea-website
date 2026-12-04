@@ -1,2 +1,22 @@
+# Dependencies
 node_modules/
+
+# Screenshots and temporary files
 screenshots/
+scratchpad/
+*.tmp.*
+*.log
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local editor/agent settings
+.claude/settings.local.json
+
+# Source photos the site doesn't use (kept locally): the page loads the
+# Figma exports in assets/images/experts/
+assets/images/active/
+assets/images/expert-*
+assets/images/mobile/expert-*

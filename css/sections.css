@@ -792,38 +792,11 @@
 /* Tablet/desktop: photos are the Figma frame exports (2x), already cropped to
    the card (452x529 for Emma, 295x342 for the rest), so they fill the card */
 @media (min-width: 768px) {
-  .expert__img:not(.expert__img--active) img {
+  .expert__img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-}
-
-.expert__img--active {
-  opacity: 0;
-  transition: opacity var(--expert-t);
-}
-
-/* Sophia's and Chloe's portraits are narrower than the active card (386 of 452
-   at full size), which left card-coloured strips and the photo's hard side
-   edges (plus Chloe's semi-transparent first columns) in view. Each photo is
-   scaled just enough for its opaque width to cover the card, from the top of
-   the head, so the space above the head stays as it was; the cut-off parts of
-   the shoulders go behind the info bar.
-   Sophia: opaque columns 0-746 of 748, so 452 / (529 x 747 / 1024) = 1.1713,
-   rounded up to 1.172 (the minimum with no strips, until a wider photo). */
-.expert[data-expert='sophia'] .expert__img--active img {
-  transform: scale(1.172);
-  transform-origin: 50% 5.86%; /* head top: row 60 of 1024 */
-}
-
-.expert[data-expert='chloe'] .expert__img--active img {
-  transform: scale(1.19);
-  transform-origin: 50% 2.73%; /* head top: row 28 of 1024 */
-}
-
-.expert.is-active .expert__img--active {
-  opacity: 1;
 }
 
 .expert__select {
@@ -1014,9 +987,6 @@
   }
 
   .expert__select {
-    display: none;
-  }
-  .expert__img--active {
     display: none;
   }
 
