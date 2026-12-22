@@ -641,6 +641,8 @@
    ========================================================================== */
 .services {
   padding: 32px 0 96px;
+  /* Figma baseline placement for every text in this section (see tokens.css) */
+  font-family: "Fixel Display Figma", var(--font);
 }
 
 .services__title {
@@ -698,6 +700,28 @@
   margin-top: 32px;
 }
 
+/* Text boxes of the three cards as drawn in Figma */
+#service-facial .service__text {
+  width: 356px;
+  min-height: 77px;
+}
+
+@media (min-width: 1200px) {
+  /* Figma places the first card's text 0.5px above the exact centre */
+  #service-facial .service__body {
+    position: relative;
+    top: -1px;
+  }
+
+  /* "Hair Treatment": a left-aligned 396px box that ends 9px past the list */
+  .service--reverse .service__text {
+    width: 396px;
+    max-width: none;
+    margin-right: -9px;
+    text-align: left;
+  }
+}
+
 @media (max-width: 1199.98px) {
   .services {
     padding: 80px 0;
@@ -753,6 +777,25 @@
   .service__text {
     max-width: 220px;
     margin: 16px 0 0 67px;
+  }
+
+  /* Figma x of the first two card titles: 82 and 81 */
+  #service-facial .service__title {
+    margin-left: 66px;
+  }
+
+  #service-hair .service__title {
+    margin-left: 65px;
+  }
+
+  #service-facial .service__text {
+    width: auto;
+    max-width: 219px;
+    min-height: 76px;
+  }
+
+  #service-nails .service__text {
+    max-width: 215px;
   }
 }
 
