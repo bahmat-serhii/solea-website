@@ -77,6 +77,8 @@
   left: 0;
   right: 0;
   z-index: 10;
+  /* Figma baseline placement (see tokens.css) */
+  font-family: "Fixel Display Figma", var(--font);
 }
 
 .site-header__inner {
@@ -91,12 +93,17 @@
 }
 
 .site-nav {
-  margin-left: 54px;
+  margin-left: 51.7px; /* nav starts at x=220 in the 1920 frame */
 }
 
 .site-nav__list {
   display: flex;
-  gap: 56px;
+  gap: 57.5px;
+}
+
+/* Figma text is " Reviews" with a leading space (4.47px at 20px) */
+.site-nav__list li:last-child {
+  margin-left: 4.47px;
 }
 
 .site-nav__link {
@@ -112,6 +119,8 @@
 
 .site-header__contacts {
   margin-left: auto;
+  padding: 0 9px 0 31px; /* label at x+32, 40px icon at x+170 (incl. 1px border) */
+  background: rgba(59, 53, 49, 0.502); /* #3B353180 */
 }
 
 .menu-toggle {
@@ -147,15 +156,28 @@
   }
 }
 
+/* Desktop logo sits 6.7px above the vertical centre of the header (Figma y=62) */
+@media (min-width: 1200px) {
+  .site-header__logo {
+    position: relative;
+    top: -6.7px;
+  }
+}
+
 /* ==========================================================================
    Hero
    ========================================================================== */
 .hero {
   position: relative;
-  height: clamp(720px, 50vw, 960px);
+  /* The 1920 x 960 frame's 2:1, never taller than the window (720px floor for
+     the content) */
+  height: max(720px, min(50vw, 100vh));
   overflow: hidden;
   background: var(--c-gray-02);
   color: var(--c-white);
+  /* Figma baseline placement for every text in this section (see tokens.css) */
+  font-family: "Fixel Display Figma", var(--font);
+  container-type: size;
 }
 
 .hero__bg img {
@@ -164,7 +186,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 36.3%; /* Figma crop: image top at -69.78% */
+  /* hero-bg.webp is the frame crop from Figma (2x). Keeps eyes and lips in view
+     when the section is wider than 2:1 */
+  object-position: 50% 60%;
+}
+
+@media (min-width: 1200px) {
+  .hero__bg img {
+    object-position: 100% 60%;
+  }
 }
 
 .hero__inner {
@@ -180,7 +210,9 @@
 }
 
 .hero__title {
-  max-width: 7.15em;
+  position: relative;
+  top: 1px; /* Chrome sets the 40/80px baseline 1px higher than Figma */
+  max-width: 7.125em; /* 570px at 80px */
   margin-left: -3px;
   font-weight: 400;
   font-size: var(--fs-h1);
@@ -200,18 +232,34 @@
   margin: 32px 0 0 220px;
 }
 
+/* Figma: label at x+24, 40px icon at x+151 (incl. the 1.353px border) */
+@media (min-width: 768px) {
+  .hero__cta {
+    padding: 0 9px 0 23px;
+  }
+}
+
 .hero__text {
-  width: 475px;
+  width: 468px; /* Figma's text is ~1% wider than Chrome's: "for" wraps to line 2 in a 475px box there */
+  /* narrow desktops: stay clear of the 592px card row */
+  max-width: calc(100vw - 2 * var(--pad) - 592px - 32px);
   margin-top: 108px;
   font-size: 18px;
   color: var(--c-beige-03);
 }
 
-/* Category cards (desktop only) */
+/* Category cards (desktop only) ------------------------------------------
+   Figma "Hero / Right content / Cards" (1920 frame): Card 1 224 x 172, Cards 2-3
+   172 x 172, 12px gaps. Fixed sizes; the row sits inside .hero__inner, its right
+   edge level with "Contacts us". Unlike Figma (27px), its bottom is level with
+   the bottom of .hero__text (.hero__content's 74px). One card is "open" (224
+   wide, dimmed, description + arrow, Figma "Card 1"); hover / focus moves that
+   state, see initHeroCards() in main.js. The row's total width and right edge
+   never change. */
 .hero-cards {
   position: absolute;
   right: var(--pad);
-  bottom: 27px;
+  bottom: 74px; /* same as .hero__content */
   display: flex;
   align-items: flex-end;
   gap: 12px;
@@ -222,24 +270,29 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
-  border-radius: var(--radius);
+  border-radius: 20px;
 }
 
 .hero-card__label {
+  position: relative;
+  top: 1px; /* Chrome sets the 17px labels 1px higher than Figma */
   color: var(--c-white);
   font-size: 17px;
   white-space: nowrap;
 }
 
-/* Accordion: one card is expanded (224 x 172, Figma "Card 1"),
-   the others are collapsed (172 x 172). See initHeroCards() in main.js. */
+/* "Facial Treatments" is 2px lower than the other two labels in Figma */
+.hero-card:last-child .hero-card__label {
+  top: 3px;
+}
+
 .hero-card__media {
   position: relative;
   display: block;
   width: 172px;
   height: 172px;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: 20px;
   transition: width var(--t-med) var(--ease);
 }
 
@@ -248,21 +301,23 @@
 }
 
 /* The <picture> wrapper must fill the frame, otherwise the image's
-   height: 100% has nothing to resolve against and falls back to the
-   photo's own aspect ratio (cropped or leaving an empty strip). */
+   height: 100% has nothing to resolve against. */
 .hero-card__media picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
+/* The photo always has the size of the open card and stays centred: the frame
+   only crops it, so widening reveals more photo without stretching or zooming */
 .hero-card__img {
-  width: 100%;
+  display: block;
+  width: 224px;
+  max-width: none;
   height: 100%;
-  object-fit: fill;
+  margin-left: calc(50% - 112px);
+  object-fit: cover;
   object-position: center bottom;
-  transition:
-    transform var(--t-med) var(--ease),
-    opacity var(--t-med) var(--ease);
 }
 
 .hero-card:first-child .hero-card__img {
@@ -295,23 +350,39 @@
   height: 40px;
 }
 
-/* Description and arrow fade out at once when a card collapses and fade in
-   once the card has widened. */
 .hero-card__text,
 .hero-card__arrow {
   opacity: 0;
-  transition: opacity var(--t-fast) var(--ease);
 }
 
 .hero-card.is-expanded .hero-card__text,
 .hero-card.is-expanded .hero-card__arrow {
   opacity: 1;
-  transition-delay: 150ms;
+}
+
+/* Only a hover effect: devices without hover just switch state (a tap opens
+   a card, see initHeroCards()). */
+@media (hover: hover) {
+  .hero-card__img {
+    transition:
+      transform var(--t-med) var(--ease),
+      opacity var(--t-med) var(--ease);
+  }
+
+  .hero-card__text,
+  .hero-card__arrow {
+    transition: opacity var(--t-fast) var(--ease);
+  }
+
+  .hero-card.is-expanded .hero-card__text,
+  .hero-card.is-expanded .hero-card__arrow {
+    transition-delay: 150ms;
+  }
 }
 
 @media (max-width: 1199.98px) {
-  .hero {
-    height: max(720px, min(100svh, 960px));
+  .hero__text {
+    max-width: none;
   }
   .hero-cards {
     display: none;
@@ -320,16 +391,13 @@
 
 @media (max-width: 767.98px) {
   .hero {
-    height: 812px;
+    /* 375 x 812 mobile frame */
+    height: clamp(720px, 216.53vw, max(720px, 100svh));
   }
 
+  /* hero-bg-mobile.webp: the mobile frame's crop */
   .hero__bg img {
-    left: -114.97%;
-    top: -28.09%;
-    width: 233%;
-    height: 148.61%;
-    max-width: none;
-    object-position: center;
+    object-position: 50% 30%;
   }
 
   .hero__content {
@@ -694,7 +762,7 @@
 .experts {
   padding: 78px 0 108px;
   /* Figma baseline placement for every text in this section (see tokens.css) */
-  font-family: 'Fixel Display Figma', var(--font);
+  font-family: "Fixel Display Figma", var(--font);
 }
 
 .experts__head {
@@ -751,7 +819,9 @@
   border-radius: var(--radius);
   background: #f5f6f6; /* the photos' own backdrop colour (sampled) */
   /* Bottom-aligned: the active card grows only up and sideways */
-  transition: flex-grow var(--expert-t), height var(--expert-t);
+  transition:
+    flex-grow var(--expert-t),
+    height var(--expert-t);
 }
 
 /* One gap between every pair of cards (desktop only) */
@@ -868,7 +938,7 @@
 
 /* Spacer inside the collapsing row (Figma: 11px between name and text) */
 .expert__desc::before {
-  content: '';
+  content: "";
   display: block;
   height: 11px;
 }
@@ -884,7 +954,9 @@
   z-index: 4;
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--expert-t), visibility var(--expert-t);
+  transition:
+    opacity var(--expert-t),
+    visibility var(--expert-t);
 }
 
 .expert.is-active .expert__book {
@@ -913,7 +985,9 @@
 
   .expert__desc {
     visibility: hidden;
-    transition: opacity var(--expert-t), visibility var(--expert-t);
+    transition:
+      opacity var(--expert-t),
+      visibility var(--expert-t);
   }
 
   .expert.is-active .expert__desc {
@@ -1284,12 +1358,11 @@
   transition: opacity var(--t-fast) var(--ease);
 }
 
+/* Photos are the Figma frame crops (587 x 429 @2x, mirrored where the layout
+   mirrors them), so cover never crops them. The originals of Emma and Lily
+   are horizontally squeezed; the frame ratio restores their proportions. */
 .review__media {
   aspect-ratio: 587 / 429;
-}
-
-.review--flip .review__media img {
-  transform: scaleX(-1);
 }
 
 .review__body {
@@ -1428,10 +1501,6 @@
     aspect-ratio: auto;
   }
 
-  .review--flip-mobile .review__media img {
-    transform: scaleX(-1);
-  }
-
   .review__body,
   .review[data-slot] .review__body {
     position: relative;
@@ -1517,10 +1586,6 @@
   }
   .reviews__title {
     max-width: 4.75em;
-  }
-  /* Mobile photos are Figma 2x exports, already mirrored as in the layout */
-  .review .review__media img {
-    transform: none;
   }
 }
 
@@ -1851,7 +1916,8 @@
   border-radius: 52px;
   color: var(--c-main);
   font-size: 32px;
-  transition: background-color var(--t-fast) var(--ease),
+  transition:
+    background-color var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease);
 }
 

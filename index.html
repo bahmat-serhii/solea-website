@@ -12,7 +12,9 @@
 
   <link rel="preload" href="assets/fonts/FixelDisplay-Medium-TT.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/FixelDisplay-Regular-TT.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/images/hero-bg.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/images/hero-bg-mobile.webp" as="image" type="image/webp"
+    media="(max-width: 767.98px)">
+  <link rel="preload" href="assets/images/hero-bg.webp" as="image" type="image/webp" media="(min-width: 768px)">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -68,8 +70,9 @@
          =================================================================== -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <picture class="hero__bg">
+        <source srcset="assets/images/hero-bg-mobile.webp" media="(max-width: 767.98px)" type="image/webp">
         <source srcset="assets/images/hero-bg.webp" type="image/webp">
-        <img src="assets/images/hero-bg.jpg" width="1368" height="2000" alt="" fetchpriority="high">
+        <img src="assets/images/hero-bg.jpg" width="1920" height="960" alt="" fetchpriority="high">
       </picture>
 
       <div class="container hero__inner">
@@ -85,7 +88,8 @@
             <img class="btn__icon only-mobile" src="assets/icons/arrow-circle-gray-mobile.svg" width="40" height="40"
               alt="">
           </button>
-          <p class="hero__text">Feel the harmony of professional care created especially for you. Our experts combine
+          <p class="hero__text">Feel the harmony of professional care created especially for you.<br
+              class="only-mobile"> Our experts combine
             attention, style, and modern techniques to highlight your natural beauty.</p>
         </div>
 
@@ -96,7 +100,7 @@
               <span class="hero-card__media">
                 <picture>
                   <source srcset="assets/images/hero-card-nails.webp" type="image/webp">
-                  <img class="hero-card__img" src="assets/images/hero-card-nails.png" width="224" height="172" alt=""
+                  <img class="hero-card__img" src="assets/images/hero-card-nails.png" width="683" height="1024" alt=""
                     loading="lazy" decoding="async">
                 </picture>
                 <span class="hero-card__text">Here, every detail is a balance between aesthetics and comfort</span>
@@ -113,7 +117,7 @@
               <span class="hero-card__media">
                 <picture>
                   <source srcset="assets/images/hero-card-hair.webp" type="image/webp">
-                  <img class="hero-card__img" src="assets/images/hero-card-hair.png" width="172" height="172" alt=""
+                  <img class="hero-card__img" src="assets/images/hero-card-hair.png" width="701" height="1024" alt=""
                     loading="lazy" decoding="async">
                 </picture>
                 <span class="hero-card__text">Cuts, care and styling that bring out your natural shine</span>
@@ -130,7 +134,7 @@
               <span class="hero-card__media">
                 <picture>
                   <source srcset="assets/images/hero-card-facial.webp" type="image/webp">
-                  <img class="hero-card__img" src="assets/images/hero-card-facial.png" width="172" height="172" alt=""
+                  <img class="hero-card__img" src="assets/images/hero-card-facial.png" width="1024" height="683" alt=""
                     loading="lazy" decoding="async">
                 </picture>
                 <span class="hero-card__text">Gentle rituals that reveal your skin&rsquo;s natural glow</span>
@@ -292,10 +296,11 @@
               <button class="expert__select" type="button" aria-pressed="true"><span class="visually-hidden">Show
                   details for Emma</span></button>
               <picture class="expert__img">
-                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-emma@2x.webp" type="image/webp">
+                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-emma@2x.webp"
+                  type="image/webp">
                 <source srcset="assets/images/experts/expert-emma@2x.webp" type="image/webp">
-                <img src="assets/images/experts/expert-emma@2x.webp" width="904" height="1058" alt="Portrait of Emma" loading="lazy"
-                  decoding="async">
+                <img src="assets/images/experts/expert-emma@2x.webp" width="904" height="1058" alt="Portrait of Emma"
+                  loading="lazy" decoding="async">
               </picture>
               <div class="expert__info">
                 <h3 class="expert__name">Emma <span class="expert__role">Cosmetologist Skincare Therapist</span></h3>
@@ -313,10 +318,11 @@
                   details for Mia</span></button>
               <!-- Mobile uses the clean desktop crop (mobile export has an AI sparkle mark). -->
               <picture class="expert__img">
-                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-mia@2x.webp" type="image/webp">
+                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-mia@2x.webp"
+                  type="image/webp">
                 <source srcset="assets/images/experts/expert-mia@2x.webp" type="image/webp">
-                <img src="assets/images/experts/expert-mia@2x.webp" width="590" height="684" alt="Portrait of Mia" loading="lazy"
-                  decoding="async">
+                <img src="assets/images/experts/expert-mia@2x.webp" width="590" height="684" alt="Portrait of Mia"
+                  loading="lazy" decoding="async">
               </picture>
               <div class="expert__info">
                 <h3 class="expert__name">Mia <span class="expert__role">Nail artist</span></h3>
@@ -376,7 +382,8 @@
               <button class="expert__select" type="button" aria-pressed="false"><span class="visually-hidden">Show
                   details for Chloe</span></button>
               <picture class="expert__img">
-                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-chloe@2x.webp" type="image/webp">
+                <source media="(max-width: 767.98px)" srcset="assets/images/experts/mobile/expert-chloe@2x.webp"
+                  type="image/webp">
                 <source srcset="assets/images/experts/expert-chloe@2x.webp" type="image/webp">
                 <img src="assets/images/experts/expert-chloe@2x.webp" width="590" height="684" alt="Portrait of Chloe"
                   loading="lazy" decoding="async">
@@ -393,8 +400,8 @@
             </li>
           </ul>
 
-          <button class="carousel-next experts__next" type="button"
-            aria-label="Book with Emma" data-open-booking data-master="emma">
+          <button class="carousel-next experts__next" type="button" aria-label="Book with Emma" data-open-booking
+            data-master="emma">
             <span class="swap"><img src="assets/icons/arrow-circle-outline-accent.svg" width="40" height="40"
                 alt=""><img src="assets/icons/arrow-circle-filled.svg" width="40" height="40" alt=""></span>
           </button>
@@ -443,13 +450,13 @@
           <h2 class="h1 reviews__title" id="reviews-title">What our clients say</h2>
 
           <ul class="reviews__list" id="reviews-list" data-carousel>
-            <li class="review review--flip" data-slot="1">
+            <li class="review" data-slot="1">
               <figure class="review__media media">
                 <picture>
-                  <source media="(max-width: 767.98px)" srcset="assets/images/reviews/mobile/review-emma@2x.webp"
+                  <source media="(max-width: 1199.98px)" srcset="assets/images/reviews/mobile/review-emma@2x.webp"
                     type="image/webp">
                   <source srcset="assets/images/review-emma.webp" type="image/webp">
-                  <img src="assets/images/review-emma.png" width="772" height="1024" alt="Emma Collins" loading="lazy"
+                  <img src="assets/images/review-emma.jpg" width="1174" height="858" alt="Emma Collins" loading="lazy"
                     decoding="async">
                 </picture>
               </figure>
@@ -465,13 +472,13 @@
               </div>
             </li>
 
-            <li class="review review--flip" data-slot="2">
+            <li class="review" data-slot="2">
               <figure class="review__media media">
                 <picture>
-                  <source media="(max-width: 767.98px)" srcset="assets/images/reviews/mobile/review-lily@2x.webp"
+                  <source media="(max-width: 1199.98px)" srcset="assets/images/reviews/mobile/review-lily@2x.webp"
                     type="image/webp">
                   <source srcset="assets/images/review-lily.webp" type="image/webp">
-                  <img src="assets/images/review-lily.png" width="574" height="1024" alt="Lily J. Adams" loading="lazy"
+                  <img src="assets/images/review-lily.jpg" width="1174" height="858" alt="Lily J. Adams" loading="lazy"
                     decoding="async">
                 </picture>
               </figure>
@@ -487,16 +494,13 @@
               </div>
             </li>
 
-            <li class="review review--flip-mobile" data-slot="3">
+            <li class="review" data-slot="3">
               <figure class="review__media media">
                 <picture>
-                  <source media="(max-width: 767.98px)" srcset="assets/images/reviews/mobile/review-isabella@2x.webp"
+                  <source media="(max-width: 1199.98px)" srcset="assets/images/reviews/mobile/review-isabella@2x.webp"
                     type="image/webp">
-                  <source media="(max-width: 1199.98px)" srcset="assets/images/mobile/review-isabella.webp"
-                    type="image/webp">
-                  <source media="(max-width: 1199.98px)" srcset="assets/images/mobile/review-isabella.png">
                   <source srcset="assets/images/review-isabella.webp" type="image/webp">
-                  <img src="assets/images/review-isabella.png" width="1024" height="683" alt="Isabella Moore"
+                  <img src="assets/images/review-isabella.jpg" width="1174" height="858" alt="Isabella Moore"
                     loading="lazy" decoding="async">
                 </picture>
               </figure>
